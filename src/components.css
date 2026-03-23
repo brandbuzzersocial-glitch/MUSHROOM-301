@@ -1,0 +1,276 @@
+/* ========================================
+   MUSHROOM — Component Styles
+   Figma-inspired: soft radii, no shadows,
+   depth via bg contrast, FAB nav, pills
+   ======================================== */
+
+/* ---- Primary Button ---- */
+.mush-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 56px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  background: var(--brand-red);
+  color: #FFFFFF;
+}
+.mush-btn:hover  { background: var(--brand-red-hover); }
+.mush-btn:active { transform: scale(0.97); }
+.mush-btn:disabled,
+.mush-btn[disabled] {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---- Secondary Button ---- */
+.mush-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 56px;
+  padding: 0 28px;
+  border: 1.5px solid var(--brand-red);
+  border-radius: 28px;
+  background: #FFFFFF;
+  color: var(--brand-red);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.mush-btn-secondary:hover { background: var(--brand-red-light); }
+.mush-btn-secondary:active { transform: scale(0.97); }
+
+/* ---- Black Button (Figma pattern) ---- */
+.mush-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 56px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 28px;
+  background: #111111;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.mush-btn-dark:hover { background: #222; }
+.mush-btn-dark:active { transform: scale(0.97); }
+
+/* ---- Pill Tag ---- */
+.mush-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+.mush-pill-red {
+  background: var(--brand-red-light);
+  color: var(--brand-red);
+}
+.mush-pill-success {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+/* ---- Input Field ---- */
+.mush-input-container { display: flex; flex-direction: column; gap: 8px; }
+
+.mush-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mush-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1.5px solid var(--border-input);
+  border-radius: 14px;
+  background: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.mush-input::placeholder { color: var(--text-placeholder); }
+.mush-input:focus { border-color: var(--border-focus); }
+
+textarea.mush-input {
+  height: auto;
+  padding: 14px 16px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+select.mush-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236B6B6B' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+
+/* ---- Cards (Figma: 20-24px radius, no shadow, bg contrast) ---- */
+.mush-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 20px;
+  transition: transform 0.15s;
+}
+.mush-card:hover { transform: translateY(-1px); }
+
+.mush-card-elevated {
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 24px;
+}
+
+/* ---- Section (light gray background for depth) ---- */
+.mush-section {
+  background: var(--bg-secondary);
+  border-radius: 24px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+/* ---- Bottom Navigation (Figma: FAB + clean nav) ---- */
+.mush-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 72px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border-card);
+  z-index: 1000;
+  padding: 0 8px 8px;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+}
+
+.mush-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--nav-inactive);
+  text-decoration: none;
+  padding: 8px 12px;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s;
+}
+.mush-nav-item.active {
+  color: var(--nav-active);
+}
+
+/* FAB center button in nav */
+.mush-nav-fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: #FFFFFF;
+  margin-top: -28px;
+  box-shadow: 0 4px 16px rgba(144, 13, 9, 0.3);
+  transition: transform 0.15s;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mush-nav-fab:hover { transform: scale(1.05); }
+.mush-nav-fab:active { transform: scale(0.95); }
+.mush-nav-fab.active { background: var(--brand-red-hover); }
+
+/* ---- Horizontal Scroller ---- */
+.mush-hscroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+.mush-hscroll > * { scroll-snap-align: start; flex-shrink: 0; }
+
+/* ---- Avatar ---- */
+.mush-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-secondary);
+}
+.mush-avatar-lg {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-secondary);
+}
+.mush-avatar-xl {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg-secondary);
+  border: 3px solid #FFFFFF;
+}
+
+/* ---- List item ---- */
+.mush-list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-card);
+}
+.mush-list-item:last-child { border-bottom: none; }
+
+/* ---- Badge ---- */
+.mush-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mush-badge-success { background: #DCFCE7; color: #166534; }
+.mush-badge-pending { background: #F3F4F6; color: #6B7280; }
+.mush-badge-error   { background: #FEE2E2; color: #991B1B; }

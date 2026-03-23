@@ -1,0 +1,107 @@
+/* ========================================
+   MUSHROOM APP — DESIGN SYSTEM
+   PRD v1.0 — White-dominant, Minimal, Clean
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ---- CSS Custom Properties (PRD §4.1) ---- */
+:root {
+  /* Brand */
+  --brand-red:        #900D09;
+  --brand-red-hover:  #7A0B07;
+  --brand-red-light:  #FDEAEA;
+
+  /* Backgrounds */
+  --bg-primary:   #FFFFFF;
+  --bg-secondary: #F7F7F7;
+
+  /* Text */
+  --text-primary:     #000000;
+  --text-secondary:   #6B6B6B;
+  --text-placeholder: #A0A0A0;
+
+  /* Borders */
+  --border-input:  #E5E5E5;
+  --border-card:   #EFEFEF;
+  --border-focus:  #900D09;
+
+  /* States */
+  --disabled-bg:    #E0E0E0;
+  --disabled-text:  #9E9E9E;
+  --status-success: #22C55E;
+  --status-warning: #F59E0B;
+  --status-error:   #EF4444;
+
+  /* Shadows (subtle per PRD §4.3) */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg:  0 8px 24px rgba(0,0,0,0.10);
+
+  /* Nav */
+  --nav-inactive: #A0A0A0;
+  --nav-active:   #900D09;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* ---- Layout util ---- */
+.page-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 24px 90px;
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.w-full { width: 100%; }
+
+/* ---- Typography helpers ---- */
+.text-secondary { color: var(--text-secondary); }
+.text-brand     { color: var(--brand-red); }
+
+/* ---- Animations ---- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in  { animation: fadeIn  0.35s ease-out; }
+.animate-slide-up { animation: slideUp 0.4s  ease-out; }
+.animate-scale-in { animation: scaleIn 0.35s ease-out; }
+
+/* ---- Scrollbars (hide for horizontal scrolls) ---- */
+::-webkit-scrollbar { width: 0; height: 0; }
